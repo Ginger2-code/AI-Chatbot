@@ -151,11 +151,20 @@ body {
     padding: 0 20px;
 }
 
+.chats-container .bot-message.loading .avatar {
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    100% {
+        transform: rotate(360deg);
+    }
+}
 
 .chats-container .message .message-text {
     padding: 10px 16px;
     word-wrap: break-word;
-    white-space: normal;
+    white-space: pre-line;
 }
 
 .chats-container .user-message {
