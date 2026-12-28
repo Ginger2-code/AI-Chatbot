@@ -1,6 +1,8 @@
 const chatsContainer = document.querySelector(".chats-container");
+const container = document.querySelector(".container");
 const promptForm = document.querySelector(".prompt-form");
-const promptInput = document.querySelector(".prompt-input");
+const promptInput = promptForm.querySelector(".prompt-input");
+const fileInput = promptForm.querySelector("#file-input");
 
 // API Setup
 const API_URL = "api.php";
@@ -17,6 +19,9 @@ const createMsgElement = (content, ...classes) => {
   return div;
 };
 
+// Scroll to the bottom of the container
+const scrollToBottom = () => container.scrollTo({ top: container.scrollHeight, behavior: "smooth"});
+
 // Simulate typing effect for bot response
 const typingEffect = (text, textElement, botMsgDiv) => {
     textElement.textContent = "";
@@ -28,6 +33,7 @@ const typingEffect = (text, textElement, botMsgDiv) => {
         if(wordIndex < words.length) {
             textElement.textContent += (wordIndex === 0 ? "" : " ") + words[wordIndex++];
             botMsgDiv.classList.remove("loading");
+            scrollToBottom();
         } else {
             clearInterval(typingInterval);
         }
@@ -78,16 +84,20 @@ const handleFormSubmit = (e) => {
   // Generate user message HTML and add in the chats container
   const userMsgHTML = `<p class="message-text"></p>`;
   const userMsgDiv = createMsgElement(userMsgHTML, "user-message");
+
   userMsgDiv.querySelector(".message-text").textContent = userMessage;
   chatsContainer.appendChild(userMsgDiv);
+  scrollToBottom();
 
   setTimeout(() => {
-    // Generate bot message HTML and add in the chats container in after 600ms
+    // Generate bot message HTML and add in the chats container in after 5ms
     const botMsgHTML = ` <img src="img/Gemini.png" class="avatar"><p class="message-text">Just a sec...</p>`;
     const botMsgDiv = createMsgElement(botMsgHTML, "bot-message", "loading");
     chatsContainer.appendChild(botMsgDiv);
+    scrollToBottom();
     generateResponse(botMsgDiv);
-  }, 600);
+  }, 5);
 };
 
 promptForm.addEventListener("submit", handleFormSubmit);
+promptForm.querySelector("#add-file-btn").addEventListener("click",  () => fileInput.click());
