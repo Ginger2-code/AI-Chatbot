@@ -62,14 +62,15 @@
             <div class="prompt-actions">
               <!-- File Upload Wrapper -->
               <div class="file-upload-wrapper">
-              <input type="file" id="file-input" accept="image/*, .pdf, .txt, .doc, .docx " hidden>
-              <img src="" alt="Attached file preview" class="file-preview">
+              <input type="file" id="file-input" accept="image/*,.pdf,.txt,.doc,.docx" hidden>
+              <img src="" alt="Attached image preview" class="file-preview">
               <button
                 class="file-icon material-symbols-rounded"
                 type="button"
               >
                 description
               </button>
+              <span class="file-name" aria-live="polite"></span>
               <button
                 id="add-file-btn"
                 class="material-symbols-rounded"
@@ -86,6 +87,9 @@
               </button>
               </div>
               
+              <button id="stop-response-btn" class="material-symbols-rounded" type="button">
+                stop_circle
+              </button>
               <button id="send-prompt-btn" class="material-symbols-rounded">
                 arrow_upward
               </button>
